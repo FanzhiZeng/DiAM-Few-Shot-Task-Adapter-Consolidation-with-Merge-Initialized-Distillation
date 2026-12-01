@@ -1,0 +1,14 @@
+question: >
+  Tables 4a and 4b (RQ1): merging only, with every setting but the ablated one
+  held fixed, does the drop probability function matter (Uniform, Rank as in DELLA, Value as
+  in MDRE), and does Elect matter for TIES, DELLA and MDRE?
+setup: bert_seqbn_glue
+seeds: [42, 3407, 100]
+k: [50]
+methods: [uniform_only_unified, della_only_unified, mdre_only_unified,
+          ties_only_unified, ties_noelect_only_unified,
+          della_noelect_only_unified, mdre_noelect_only_unified,
+          uniform_only_unified_lamval, della_only_unified_lamval, mdre_only_unified_lamval,
+          ties_only_unified_lamval, ties_noelect_only_unified_lamval,
+          della_noelect_only_unified_lamval, mdre_noelect_only_unified_lamval]
+reference: mdre_only_unified

@@ -1,0 +1,9 @@
+# X + SFT + KD (DiAM): the method's merge as the start, then the shared adapter and the
+# task heads trained on the K examples with CE + KD, alpha 1 : 1 (method.md 3.6). With the
+# theta0 merge it is θ0 + SFT + KD. tau1 and tau2 are not tuned.
+adapters: shared
+init: merged
+objective:
+  ce: {alpha: 1.0}
+  kd: {alpha: 1.0, tau2: 4.0, weighting: {confidence: {tau1: 1.0}}}
+train: {}

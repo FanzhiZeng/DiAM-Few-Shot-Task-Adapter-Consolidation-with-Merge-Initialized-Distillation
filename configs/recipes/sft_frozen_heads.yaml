@@ -1,0 +1,8 @@
+# X + SFT with the experts' heads kept as they are (appendix B): only the shared adapter
+# trains. With the theta0 merge it is MTL with frozen heads.
+adapters: shared
+init: merged
+objective:
+  ce: {alpha: 1.0}
+train: {}
+heads: frozen

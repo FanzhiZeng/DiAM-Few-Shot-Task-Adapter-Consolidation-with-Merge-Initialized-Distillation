@@ -1,0 +1,6 @@
+# Tables 4a, 4b: MDRE at the unified p = 0.3, epsilon = 0.14, lam = 0.7, lam fixed.
+recipe: merge_only
+merge: mdre
+overrides:
+  merge.lam: 0.7
+  merge.lam_grid: []

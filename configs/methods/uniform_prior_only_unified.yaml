@@ -1,0 +1,11 @@
+# Table 4c: uniform_only_unified with the conflict prior at beta = 0.01 (method.md
+# 2.4); the only difference from uniform_only_unified.
+recipe: merge_only
+merge: dare
+overrides:
+  merge.drop.uniform.p: 0.3
+  merge.elect: mass
+  merge.aggregate: disjoint_mean
+  merge.lam: 0.7
+  merge.lam_grid: []
+  merge.prior: {conflict: {beta: 0.01}}

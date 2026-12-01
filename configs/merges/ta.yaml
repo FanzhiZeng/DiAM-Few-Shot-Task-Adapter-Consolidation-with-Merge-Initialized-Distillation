@@ -1,0 +1,7 @@
+# Task Arithmetic (Ilharco et al., 2023), published config.
+# lam: the published value; experiments select lam from lam_grid on each seed's val.
+drop: null
+elect: none
+aggregate: sum
+lam: 0.4
+lam_grid: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]

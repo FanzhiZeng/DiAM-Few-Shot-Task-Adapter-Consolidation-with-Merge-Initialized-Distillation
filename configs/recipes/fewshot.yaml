@@ -1,0 +1,6 @@
+# One adapter per task from θ0, each trained on its own task's K examples with its expert head.
+adapters: per_task
+init: theta0
+objective:
+  ce: {alpha: 1.0}
+train: {}

@@ -1,0 +1,13 @@
+question: >
+  Table 4c (RQ2): merging only, with every setting but the prior held fixed, does
+  the conflict prior at β = 0.01 change the merge for each drop probability function of table
+  4a (Uniform, Rank as in DELLA, Value as in MDRE)?
+setup: bert_seqbn_glue
+seeds: [42, 3407, 100]
+k: [50]
+methods: [uniform_only_unified, della_only_unified, mdre_only_unified,
+          uniform_prior_only_unified, della_prior_only_unified, mdre_prior_only_unified,
+          uniform_only_unified_lamval, della_only_unified_lamval, mdre_only_unified_lamval,
+          uniform_prior_only_unified_lamval, della_prior_only_unified_lamval,
+          mdre_prior_only_unified_lamval]
+reference: mdre_only_unified

@@ -1,0 +1,14 @@
+question: >
+  Tables 2 and 3 on RoBERTa (appendix C): with `roberta-base` instead of
+  `bert-base-uncased` and nothing else changed, at K = 50, how do training only, merging only
+  and merging then training compare, against the two upper bounds; and task by task, how far
+  is DiAM from the experts and from MTL Expert?
+setup: roberta_seqbn_glue
+seeds: [42, 3407, 100]
+k: [50]
+methods: [experts, mtl_expert, fewshot, mtl, adapter_distill,
+          ta_only, dare_only, ties_only, della_only, mdre_only,
+          ties_sft, della_sft, mdre_sft,
+          ties_sft_kd, della_sft_kd, mdre_sft_kd]
+reference: mdre_sft_kd
+gaps: [experts, mtl_expert]

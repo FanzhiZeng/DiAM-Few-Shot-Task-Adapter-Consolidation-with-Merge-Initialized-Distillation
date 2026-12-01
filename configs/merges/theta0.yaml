@@ -1,0 +1,6 @@
+# No merge: lam = 0 leaves theta_0 (table 5's "θ₀" row).
+drop: null
+elect: none
+aggregate: sum
+lam: 0.0
+lam_grid: []

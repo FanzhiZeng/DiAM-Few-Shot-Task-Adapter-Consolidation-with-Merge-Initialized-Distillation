@@ -1,0 +1,16 @@
+question: >
+  Tables 5 and 6 (RQ3): from each start X (θ0, TA, DARE, TIES, DELLA, MDRE), how
+  much do SFT, KD and SFT + KD each add over X_Only; and with MDRE as the start, does the
+  per-example confidence weighting of the teachers beat uniform weights, the single most
+  confident teacher and the task's own expert alone?
+setup: bert_seqbn_glue
+seeds: [42, 3407, 100]
+k: [50]
+methods: [theta0_only, mtl, theta0_kd, theta0_sft_kd,
+          ta_only, ta_sft, ta_kd, ta_sft_kd,
+          dare_only, dare_sft, dare_kd, dare_sft_kd,
+          ties_only, ties_sft, ties_kd, ties_sft_kd,
+          della_only, della_sft, della_kd, della_sft_kd,
+          mdre_only, mdre_sft, mdre_kd, mdre_sft_kd,
+          mdre_sft_kd_uniform, mdre_sft_kd_max_conf, mdre_sft_kd_own]
+reference: mdre_sft_kd

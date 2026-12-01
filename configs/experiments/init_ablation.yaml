@@ -1,0 +1,9 @@
+question: >
+  Appendix A, the identity-initialisation row: with the experts sharing
+  θ0, an identity map at init, does merging their task vectors beat merging their raw
+  weights?
+setup: bert_seqbn_glue
+seeds: [42, 3407, 100]
+k: [50]
+methods: [mdre_only, mdre_only_raw]
+reference: mdre_only

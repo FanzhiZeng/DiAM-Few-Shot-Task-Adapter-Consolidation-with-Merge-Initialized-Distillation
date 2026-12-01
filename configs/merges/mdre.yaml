@@ -1,0 +1,9 @@
+# MDRE (ours, docs/method.md 2.3).
+# lam: the default 0.7; experiments select lam from lam_grid on each seed's val.
+drop: {value: {p: 0.3, epsilon: 0.14}}
+elect: mass
+aggregate: disjoint_mean
+lam: 0.7
+lam_grid: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5]
+# The conflict prior (method.md 2.4) at strength 0: p(0) unchanged.
+prior: {conflict: {beta: 0.05}}

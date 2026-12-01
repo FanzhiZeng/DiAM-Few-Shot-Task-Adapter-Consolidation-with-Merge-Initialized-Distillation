@@ -1,0 +1,3 @@
+# X_Only: the method's merge as the shared adapter, with the experts' frozen heads.
+adapters: shared
+init: merged

@@ -1,0 +1,8 @@
+# Table 4b without Elect: TIES at rho = 0.2 and the unified lam = 0.7, lam
+# fixed; Disjoint Mean then averages every surviving entry, whatever its sign (method.md 2.7).
+recipe: merge_only
+merge: ties
+overrides:
+  merge.lam: 0.7
+  merge.lam_grid: []
+  merge.elect: none

@@ -1,0 +1,3 @@
+# The stored MTL Expert: one shared adapter and its own heads, trained on every full split.
+adapters: shared
+init: mtl_expert

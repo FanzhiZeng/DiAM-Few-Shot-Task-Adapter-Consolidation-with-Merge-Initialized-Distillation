@@ -1,0 +1,58 @@
+# Every method: its display name (tables and figures use it), group and one-line description.
+# The loader accepts only the names listed here.
+experts:      {display: Experts,     group: upper bound,   desc: "each task with its own expert adapter and head"}
+mtl_expert:   {display: MTL Expert,  group: upper bound,   desc: "one shared adapter and its own heads, trained on every task's full split"}
+fewshot:      {display: Fewshot,     group: training only, desc: "one adapter per task from θ0, SFT on that task's K examples; heads from the experts, trained"}
+theta0_only:  {display: θ0_Only,     group: merging only, desc: "θ0 (no merge) with the experts' frozen heads"}
+ta_only:      {display: TA_Only,     group: merging only, desc: "Task Arithmetic, experts' frozen heads"}
+dare_only:    {display: DARE_Only,   group: merging only, desc: "DARE, experts' frozen heads"}
+ties_only:    {display: TIES_Only,   group: merging only, desc: "TIES, experts' frozen heads"}
+della_only:   {display: DELLA_Only,  group: merging only, desc: "DELLA, experts' frozen heads"}
+mdre_only:    {display: MDRE_Only,   group: merging only, desc: "MDRE, experts' frozen heads"}
+mdre_only_raw: {display: MDRE_Only (raw weights), group: merge base ablation, desc: "MDRE on the adapters' raw weights (θ0 taken as 0), experts' frozen heads"}
+uniform_only_unified: {display: "Uniform + Mass + Disjoint Mean", group: merge ablation, desc: "table 4a: uniform drop p = 0.3 with Elect and Disjoint Mean, λ = 0.7 fixed; experts' frozen heads"}
+della_only_unified:   {display: "DELLA (unified)", group: merge ablation, desc: "tables 4a, 4b: DELLA, p = 0.3, ε = 0.14, λ = 0.7 fixed; experts' frozen heads"}
+mdre_only_unified:    {display: "MDRE (unified)", group: merge ablation, desc: "tables 4a, 4b: MDRE, p = 0.3, ε = 0.14, λ = 0.7 fixed; experts' frozen heads"}
+ties_only_unified:    {display: "TIES (unified)", group: merge ablation, desc: "table 4b: TIES, ρ = 0.2, λ = 0.7 fixed; experts' frozen heads"}
+ties_noelect_only_unified:  {display: "TIES w/o Elect", group: merge ablation, desc: "table 4b: TIES without Elect, ρ = 0.2, λ = 0.7 fixed; experts' frozen heads"}
+della_noelect_only_unified: {display: "DELLA w/o Elect", group: merge ablation, desc: "table 4b: DELLA without Elect, p = 0.3, ε = 0.14, λ = 0.7 fixed; experts' frozen heads"}
+mdre_noelect_only_unified:  {display: "MDRE w/o Elect", group: merge ablation, desc: "table 4b: MDRE without Elect, p = 0.3, ε = 0.14, λ = 0.7 fixed; experts' frozen heads"}
+uniform_only_unified_lamval: {display: "Uniform + Mass + Disjoint Mean (λ on val)", group: merge ablation, desc: "table 4a: uniform drop p = 0.3 with Elect and Disjoint Mean, λ selected on val; experts' frozen heads"}
+della_only_unified_lamval: {display: "DELLA (unified, λ on val)", group: merge ablation, desc: "tables 4a, 4b: DELLA, p = 0.3, ε = 0.14, λ selected on val; experts' frozen heads"}
+mdre_only_unified_lamval: {display: "MDRE (unified, λ on val)", group: merge ablation, desc: "tables 4a, 4b: MDRE, p = 0.3, ε = 0.14, λ selected on val; experts' frozen heads"}
+ties_only_unified_lamval: {display: "TIES (unified, λ on val)", group: merge ablation, desc: "table 4b: TIES, ρ = 0.2, λ selected on val; experts' frozen heads"}
+ties_noelect_only_unified_lamval: {display: "TIES w/o Elect (λ on val)", group: merge ablation, desc: "table 4b: TIES without Elect, ρ = 0.2, λ selected on val; experts' frozen heads"}
+della_noelect_only_unified_lamval: {display: "DELLA w/o Elect (λ on val)", group: merge ablation, desc: "table 4b: DELLA without Elect, p = 0.3, ε = 0.14, λ selected on val; experts' frozen heads"}
+mdre_noelect_only_unified_lamval: {display: "MDRE w/o Elect (λ on val)", group: merge ablation, desc: "table 4b: MDRE without Elect, p = 0.3, ε = 0.14, λ selected on val; experts' frozen heads"}
+uniform_prior_only_unified: {display: "Uniform + Mass + Disjoint Mean + prior (β = 0.05, unified)", group: merge ablation, desc: "table 4c: uniform drop p = 0.3 with Elect and Disjoint Mean, conflict prior β = 0.05, λ = 0.7 fixed; experts' frozen heads"}
+della_prior_only_unified: {display: "DELLA + prior (β = 0.05, unified)", group: merge ablation, desc: "table 4c: DELLA, p = 0.3, ε = 0.14, conflict prior β = 0.05, λ = 0.7 fixed; experts' frozen heads"}
+mdre_prior_only_unified: {display: "MDRE + prior (β = 0.05, unified)", group: merge ablation, desc: "table 4c: MDRE, p = 0.3, ε = 0.14, conflict prior β = 0.05, λ = 0.7 fixed; experts' frozen heads"}
+uniform_prior_only_unified_lamval: {display: "Uniform + Mass + Disjoint Mean + prior (β = 0.05, λ on val)", group: merge ablation, desc: "table 4c: uniform drop p = 0.3 with Elect and Disjoint Mean, conflict prior β = 0.05, λ selected on val; experts' frozen heads"}
+della_prior_only_unified_lamval: {display: "DELLA + prior (β = 0.05, λ on val)", group: merge ablation, desc: "table 4c: DELLA, p = 0.3, ε = 0.14, conflict prior β = 0.05, λ selected on val; experts' frozen heads"}
+mdre_prior_only_unified_lamval: {display: "MDRE + prior (β = 0.05, λ on val)", group: merge ablation, desc: "table 4c: MDRE, p = 0.3, ε = 0.14, conflict prior β = 0.05, λ selected on val; experts' frozen heads"}
+mtl:          {display: MTL,         group: training only, desc: "θ0 (no merge), then multi-task SFT on the K examples; heads from the experts, trained"}
+adapter_distill: {display: AdapterDistil, group: training only, desc: "after MTL: SFT + FusionKD over the experts' and the MTL student's [CLS] states; heads from the experts, trained"}
+ta_sft:       {display: TA + SFT,    group: merge + SFT, desc: "Task Arithmetic, then multi-task SFT on the K examples"}
+dare_sft:     {display: DARE + SFT,  group: merge + SFT, desc: "DARE, then multi-task SFT on the K examples"}
+ties_sft:     {display: TIES + SFT,  group: merge + SFT, desc: "TIES, then multi-task SFT on the K examples"}
+della_sft:    {display: DELLA + SFT, group: merge + SFT, desc: "DELLA, then multi-task SFT on the K examples"}
+mdre_sft:     {display: MDRE + SFT,  group: merge + SFT, desc: "MDRE, then multi-task SFT on the K examples"}
+theta0_sft_kd: {display: θ0 + SFT + KD, group: training only, desc: "θ0 (no merge), then multi-task SFT + KD from the experts on the K examples"}
+theta0_kd:    {display: θ0 + KD,     group: training only, desc: "θ0 (no merge), then KD only from the experts on the K examples (confidence weights use the gold label)"}
+ta_kd:        {display: TA + KD,     group: merge + KD, desc: "Task Arithmetic, then KD only (confidence weights use the gold label)"}
+dare_kd:      {display: DARE + KD,   group: merge + KD, desc: "DARE, then KD only (confidence weights use the gold label)"}
+ties_kd:      {display: TIES + KD,   group: merge + KD, desc: "TIES, then KD only (confidence weights use the gold label)"}
+della_kd:     {display: DELLA + KD,  group: merge + KD, desc: "DELLA, then KD only (confidence weights use the gold label)"}
+mdre_kd:      {display: MDRE + KD,   group: merge + KD, desc: "MDRE, then KD only (confidence weights use the gold label)"}
+ta_sft_kd:    {display: TA + SFT + KD,   group: DiAM, desc: "Task Arithmetic, then multi-task SFT + KD, Confidence(τ₁=1), τ₂=4"}
+dare_sft_kd:  {display: DARE + SFT + KD, group: DiAM, desc: "DARE, then multi-task SFT + KD, Confidence(τ₁=1), τ₂=4"}
+ties_sft_kd:  {display: TIES + SFT + KD,  group: DiAM, desc: "TIES, then multi-task SFT + KD, Confidence(τ₁=1), τ₂=4"}
+della_sft_kd: {display: DELLA + SFT + KD, group: DiAM, desc: "DELLA, then multi-task SFT + KD, Confidence(τ₁=1), τ₂=4"}
+mdre_sft_kd:  {display: MDRE + SFT + KD,  group: DiAM, desc: "MDRE, then multi-task SFT + KD, Confidence(τ₁=1), τ₂=4"}
+mdre_sft_kd_uniform:  {display: MDRE + SFT + KD (Uniform),        group: KD weighting ablation, desc: "MDRE + SFT + KD, every teacher weighted 1 / T"}
+mdre_sft_kd_max_conf: {display: MDRE + SFT + KD (Max-Confidence), group: KD weighting ablation, desc: "MDRE + SFT + KD, all weight on the teacher most confident in the gold label"}
+mdre_sft_kd_own:      {display: MDRE + SFT + KD (Own expert),     group: KD weighting ablation, desc: "MDRE + SFT + KD, all weight on the task's own expert (single-teacher KD)"}
+fewshot_frozen_heads:     {display: Fewshot (frozen heads),         group: head ablation, desc: "Fewshot with the experts' heads kept as they are; only each task's adapter trains"}
+mtl_frozen_heads:         {display: MTL (frozen heads),             group: head ablation, desc: "MTL with the experts' heads kept as they are; only the shared adapter trains"}
+mdre_sft_frozen_heads:    {display: MDRE + SFT (frozen heads),      group: head ablation, desc: "MDRE + SFT with the experts' heads kept as they are; only the shared adapter trains"}
+mdre_sft_kd_frozen_heads: {display: MDRE + SFT + KD (frozen heads), group: head ablation, desc: "MDRE + SFT + KD with the experts' heads kept as they are; only the shared adapter trains"}

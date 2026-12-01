@@ -1,0 +1,3 @@
+# The stored experts: each task reads its own expert adapter and head (the upper bound).
+adapters: per_task
+init: expert

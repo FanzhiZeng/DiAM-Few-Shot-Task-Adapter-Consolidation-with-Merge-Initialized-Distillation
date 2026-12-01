@@ -1,92 +1,51 @@
 # DiAM
 
-DiAM 是一个面向数据稀缺场景的适配器合并研究代码仓库，目标是在 merge / distill 阶段只能访问少量标注样本时，将多个 expert adapter 的知识迁移到单一 student adapter 中。
+DiAM merges task-specific adapters when each task has only a few labelled examples. Given $T$ expert adapters, each trained on its task's full data, and $K$ labelled examples per task, it first merges the experts into one shared adapter (Stage I, a merging method X), then trains that adapter and the task heads on the $K$ examples with cross-entropy and a distillation term from the experts, each example weighting the teachers by their confidence in its gold label (Stage II, X + SFT + KD).
 
-- Backbone: `bert-base-uncased`
-- PEFT: Adapter Tuning (`seq_bn`)
-- Tasks: GLUE 7 任务 `cola / mnli / mrpc / qnli / qqp / rte / sst2`
-- Baselines: `simple_avg`、`ties`、`dare`、`mtl`、`AdapterDistillation`
+| Backbone | PEFT | Tasks |
+|---|---|---|
+| `bert-base-uncased` | bottleneck adapter (`seq_bn`, reduction factor 16) | 7 GLUE tasks: CoLA, MNLI, MRPC, QNLI, QQP, RTE, SST-2 |
+| `roberta-base` (main table only) | the same | the same |
 
-## 仓库结构
+## Setup
 
-```text
-src/            DiAM 主实现与共享模块
-scripts/        数据下载、预处理、expert 训练、DiAM 训练、评估脚本
-baselines/      基线方法实现
-docs/           方法说明、数学记号
-data/           数据目录说明与空目录占位
-```
-
-未包含在公开仓库中的内容：
-
-- 原始数据与处理后数据
-- 训练输出、日志、checkpoint
-- 本地实验记录与论文写作文件
-- baseline 相关论文 PDF
-
-## 环境
-
-建议使用 Python `3.12` 和 `uv`：
+Python 3.12 and [`uv`](https://docs.astral.sh/uv/). The experiments ran on one RTX 3090 Ti (24 GB).
 
 ```bash
 uv sync
+uv run python scripts/prepare_data.py     # GLUE → dataset/, checked against dataset/checksums.json
 ```
 
-## 最小使用流程
+`pyproject.toml` sets the Aliyun mirror of PyPI as the package index, and `uv.lock` was resolved against it. The first run of anything that loads a backbone downloads `bert-base-uncased` or `roberta-base` from the Hugging Face Hub.
 
-1. 下载原始数据
+
+## Running
 
 ```bash
-uv run python scripts/download_dataset__01.py \
-  --dataset nyu-mll/glue \
-  --subset sst2
+uv run python scripts/experiments/run.py --config configs/experiments/main_table.yaml --dry-run   # minutes
+uv run python scripts/experiments/run.py --config configs/experiments/main_table.yaml             # main tables (bert and roberta)
 ```
 
-2. 生成 few-shot 数据
+Every run writes a new record under `exp_records/` with its config, command, commit, versions, results and a README generated from them.
 
-```bash
-uv run python scripts/preprocess_dataset__02.py \
-  --dataset nyu-mll/glue \
-  --subset sst2 \
-  --seeds 42 \
-  --ks 50
+## Layout
+
+```
+configs/      setups/ (backbone × PEFT × tasks), merges/, recipes/, methods/ (one file per method,
+              listed in index.yaml), experiments/ (which methods, seeds and K each experiment runs)
+dataset/      the splits (dataset/README.md); checksums.json is tracked, the data is not
+scripts/      prepare_data.py; experiments/run.py (an experiment file → a record);
+              experiments/main/ (the experiments that are not a list of methods, and the models);
+              data_analysis/ (paired differences from records)
+src/          common (parameters, setups, IO, paths, named RNG streams), data, modeling (adapter
+              slots, heads, encoder, models/ on disk), merging (the four stages and the prior),
+              training (trainer, objective, teachers), methods (recipes), eval, config, experiment
+models/       adapters/<backbone>__<peft>/{init/seed<n>, experts/<task>/seed<n>, mtl_expert/seed<n>}
+exp_records/  {main,explore}/<name>__<YYYYmmdd-HHMM>/{config.yaml, meta.json, README.md, code/, outputs/}
 ```
 
-3. 训练单任务 expert adapter
+A method is a recipe (adapter layout × initialisation × objective × heads) plus a merge, written in YAML; one typed loader builds it (`src/config.py`). A method's name never changes meaning: `tests/test_configs.py` pins every method's hash, so a changed method needs a new name.
 
-```bash
-uv run python scripts/train_expert__04.py \
-  --task sst2 \
-  --seed 42 \
-  --bf16
-```
+## License
 
-4. 训练 DiAM
-
-```bash
-uv run python scripts/train_diam.py \
-  --exp-id mdre_main \
-  --bf16
-```
-
-5. 评估全部任务
-
-```bash
-uv run python scripts/evaluate_all_tasks.py \
-  --adapter-path outputs/diam/mdre_main/adapter \
-  --method diam \
-  --exp-id mdre_main
-```
-
-## 文档
-
-- [scripts/README.md](scripts/README.md): 脚本说明与常用命令
-- [baselines/README.md](baselines/README.md): baseline 说明
-- [data/README.md](data/README.md): 数据目录与预处理约定
-- [docs/method.md](docs/method.md): DiAM 方法说明
-- [docs/notations.md](docs/notations.md): 数学记号约定
-
-## 说明
-
-- 仓库默认不包含任何数据和模型产物，请先自行下载数据并训练 expert adapters。
-- 当前代码主要围绕 BERT + Adapter Tuning 主线整理；文档中提到的其他 backbone 设定属于扩展讨论，不构成当前公开版本的主复现路径。
+Apache License 2.0 ([`LICENSE`](LICENSE)).

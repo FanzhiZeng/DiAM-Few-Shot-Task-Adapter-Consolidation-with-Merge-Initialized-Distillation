@@ -1,0 +1,8 @@
+# Table 4c: mdre_only_unified with the conflict prior at beta = 0.01 (method.md
+# 2.4); the only difference from mdre_only_unified.
+recipe: merge_only
+merge: mdre
+overrides:
+  merge.lam: 0.7
+  merge.lam_grid: []
+  merge.prior: {conflict: {beta: 0.01}}

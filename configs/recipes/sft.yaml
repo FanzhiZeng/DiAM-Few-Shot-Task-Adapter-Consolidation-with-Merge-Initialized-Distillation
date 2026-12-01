@@ -1,0 +1,8 @@
+# X + SFT: the method's merge as the start, then the shared adapter and the task heads
+# (from the experts') trained on the K examples with cross-entropy. With the theta0 merge
+# it is MTL. train: {} is the training spec every method shares.
+adapters: shared
+init: merged
+objective:
+  ce: {alpha: 1.0}
+train: {}

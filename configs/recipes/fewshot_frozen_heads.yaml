@@ -1,0 +1,8 @@
+# Fewshot with the experts' heads kept as they are (appendix B): only each task's adapter
+# trains, from θ0, on its own task's K examples.
+adapters: per_task
+init: theta0
+objective:
+  ce: {alpha: 1.0}
+train: {}
+heads: frozen

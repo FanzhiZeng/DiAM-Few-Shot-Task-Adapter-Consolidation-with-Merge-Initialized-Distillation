@@ -1,0 +1,4 @@
+backbone: roberta-base
+peft:
+  seq_bn: {reduction_factor: 16, init: mam_adapter}
+tasks: [cola, mnli, mrpc, qnli, qqp, rte, sst2]

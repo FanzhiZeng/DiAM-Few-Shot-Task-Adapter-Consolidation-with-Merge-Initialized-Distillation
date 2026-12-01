@@ -1,0 +1,9 @@
+# X + SFT + KD with the experts' heads kept as they are (appendix B): only the shared
+# adapter trains; everything else is diam.yaml's.
+adapters: shared
+init: merged
+objective:
+  ce: {alpha: 1.0}
+  kd: {alpha: 1.0, tau2: 4.0, weighting: {confidence: {tau1: 1.0}}}
+train: {}
+heads: frozen

@@ -5,6 +5,12 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.uv-cache/
+
+# Build artifacts
+*.egg-info/
+build/
+dist/
 
 # Tool caches
 .pytest_cache/
@@ -13,33 +19,19 @@ __pycache__/
 .cache/
 
 # Data and Hugging Face caches
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-data/raw/.hf_cache/
-
-# Outputs and logs
-outputs/
-checkpoints/
-runs/
-logs/
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/processed/*
+!dataset/processed/.gitkeep
+dataset/share/*
+!dataset/share/.gitkeep
+# Weights and run records
+models/
+exp_records/
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# LaTeX and generated docs
-*.aux
-*.bbl
-*.bcf
-*.blg
-*.fdb_latexmk
-*.fls
-*.log
-*.out
-*.run.xml
-*.synctex.gz
-*.toc
-*.xdv
-*.pdf
+# Reference papers: kept locally, not committed (copyright)
+references/*.pdf

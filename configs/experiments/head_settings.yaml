@@ -1,0 +1,9 @@
+question: >
+  Appendix B: how much does training the task heads add, and what does
+  keeping the experts' heads frozen cost, for Fewshot, MTL, MDRE + SFT and MDRE + SFT + KD?
+setup: bert_seqbn_glue
+seeds: [42, 3407, 100]
+k: [50]
+methods: [fewshot, fewshot_frozen_heads, mtl, mtl_frozen_heads,
+          mdre_sft, mdre_sft_frozen_heads, mdre_sft_kd, mdre_sft_kd_frozen_heads]
+reference: mdre_sft_kd

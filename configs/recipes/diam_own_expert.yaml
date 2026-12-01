@@ -1,0 +1,9 @@
+# X + SFT + KD with the teachers weighted by Own expert: all weight on the task's own expert,
+# single-teacher KD (table 6). Everything else is diam.yaml's: CE + KD, alpha 1 : 1, tau2 = 4,
+# not tuned.
+adapters: shared
+init: merged
+objective:
+  ce: {alpha: 1.0}
+  kd: {alpha: 1.0, tau2: 4.0, weighting: {own_expert: {}}}
+train: {}

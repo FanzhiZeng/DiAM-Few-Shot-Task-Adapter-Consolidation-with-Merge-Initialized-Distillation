@@ -1,0 +1,9 @@
+# AdapterDistil stage 2: from the MTL student of the same (seed, K), SFT plus
+# FusionKD over the experts' and that student's [CLS] states; heads from the experts.
+adapters: shared
+init: after
+after: mtl
+objective:
+  ce: {alpha: 1.0}
+  fusion_kd: {alpha: 1.0, d_k: 64}
+train: {}

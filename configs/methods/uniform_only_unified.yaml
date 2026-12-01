@@ -1,0 +1,10 @@
+# Table 4a: Uniform drop (DARE's) with TIES's Elect and Merge, unified p = 0.3 and lam = 0.7,
+# lam fixed, not selected on val.
+recipe: merge_only
+merge: dare
+overrides:
+  merge.drop.uniform.p: 0.3
+  merge.elect: mass
+  merge.aggregate: disjoint_mean
+  merge.lam: 0.7
+  merge.lam_grid: []

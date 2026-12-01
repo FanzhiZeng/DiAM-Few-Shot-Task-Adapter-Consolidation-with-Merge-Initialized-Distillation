@@ -1,0 +1,8 @@
+# X + KD: the method's merge as the start, then the shared adapter and the task heads
+# trained on the K examples with KD only. The confidence weights read the gold label, so
+# this is not label-free (method.md 3.4). tau1 and tau2 are not tuned.
+adapters: shared
+init: merged
+objective:
+  kd: {alpha: 1.0, tau2: 4.0, weighting: {confidence: {tau1: 1.0}}}
+train: {}
